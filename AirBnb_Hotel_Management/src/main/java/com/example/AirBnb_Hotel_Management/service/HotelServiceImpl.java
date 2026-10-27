@@ -44,6 +44,7 @@ private  final ModelMapper modelMapper;
                 .findById(id)
                 .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +id));
         modelMapper.map(hotelDto,hotel);
+        hotel.setId(id);
        hotel= hotelRepository.save(hotel);
        return modelMapper.map(hotel,HotelDto.class);
 
@@ -58,6 +59,18 @@ private  final ModelMapper modelMapper;
       hotelRepository.deleteById(id);//TODO: delete the future inventories for this hotel
 
 
+
+    }
+
+    @Override
+    public void activeHotel(Long hotelId) {
+        log.info("Activating the hotel with ID: {}",hotelId);
+        Hotel hotel= hotelRepository
+                .findById(hotelId)
+                .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +hotelId));
+
+        hotel.setActive(true);
+        //TODO:Create inventory for all rooms for this hotel
 
     }
 }

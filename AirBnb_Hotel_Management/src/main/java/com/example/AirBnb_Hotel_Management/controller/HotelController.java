@@ -32,7 +32,7 @@ public class HotelController {
         HotelDto  hotel =hotelService.updateHotelById(hotelId, hotelDto);
         return ResponseEntity.ok(hotel);
     }
-    @DeleteMapping("/{HotelId}")
+    @DeleteMapping("/{hotelId}")
     public  ResponseEntity<Void>DeleteHotelById(@PathVariable Long hotelId){
     hotelService.deleteHotelById(hotelId);
     return  ResponseEntity.noContent().build();
