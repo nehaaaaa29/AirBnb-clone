@@ -2,8 +2,10 @@ package com.example.AirBnb_Hotel_Management.service;
 
 import com.example.AirBnb_Hotel_Management.dto.HotelDto;
 import com.example.AirBnb_Hotel_Management.entity.Hotel;
+import com.example.AirBnb_Hotel_Management.repository.HotelRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -11,4 +13,25 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class HotelServiceImpl implements HotelService{
 
+ private final HotelRepository hotelRepository;
+private  final ModelMapper modelMapper;
+    @Override
+    public HotelDto createNewHotel(HotelDto hotelDto) {
+        log.info("creating a new hotel with name: {}",hotelDto.getName());
+       Hotel hotel= modelMapper.map(hotelDto,Hotel.class);
+       hotel.setActive(false);
+       hotel =hotelRepository.save(hotel);
+       log.info("Created a new hotel with ID: {}",hotelDto.getId());
+        return modelMapper.map(hotel,HotelDto.class);
+    }
+
+    @Override
+    public HotelDto getHotelById(Long id) {
+        log.info("Getting the hotel with ID: {}",id);
+       Hotel hotel= hotelRepository
+               .findById(id)
+               .orElseThrow(()->new RuntimeException("Hotel not found with id" +id));
+        return modelMapper.map(hotel,HotelDto.class);
+
+    }
 }

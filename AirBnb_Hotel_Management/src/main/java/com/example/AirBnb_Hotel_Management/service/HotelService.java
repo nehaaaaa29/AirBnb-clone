@@ -5,6 +5,8 @@ import com.example.AirBnb_Hotel_Management.entity.Hotel;
 
 public interface HotelService {
 
-    Hotel createNewHotel(HotelDto hotelDto);
+    HotelDto createNewHotel(HotelDto hotelDto);
+
+    HotelDto getHotelById(Long id);
 
 }

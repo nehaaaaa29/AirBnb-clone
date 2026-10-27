@@ -2,11 +2,12 @@ package com.example.AirBnb_Hotel_Management.dto;
 
 import com.example.AirBnb_Hotel_Management.entity.HotelContactInfo;
 import jakarta.persistence.*;
+import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
-
+@Data
 public class HotelDto {
     private  Long id;
     private String name;
