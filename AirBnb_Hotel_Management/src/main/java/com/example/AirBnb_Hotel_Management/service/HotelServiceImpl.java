@@ -2,6 +2,7 @@ package com.example.AirBnb_Hotel_Management.service;
 
 import com.example.AirBnb_Hotel_Management.dto.HotelDto;
 import com.example.AirBnb_Hotel_Management.entity.Hotel;
+import com.example.AirBnb_Hotel_Management.exception.ResourceNotFoundException;
 import com.example.AirBnb_Hotel_Management.repository.HotelRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -30,7 +31,7 @@ private  final ModelMapper modelMapper;
         log.info("Getting the hotel with ID: {}",id);
        Hotel hotel= hotelRepository
                .findById(id)
-               .orElseThrow(()->new RuntimeException("Hotel not found with id" +id));
+               .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +id));
         return modelMapper.map(hotel,HotelDto.class);
 
     }
