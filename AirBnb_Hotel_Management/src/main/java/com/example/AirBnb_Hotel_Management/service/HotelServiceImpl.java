@@ -51,13 +51,13 @@ private  final ModelMapper modelMapper;
     }
 
     @Override
-    public Boolean deleteHotelById(Long id) {
+    public void deleteHotelById(Long id) {
       boolean exists =hotelRepository.existsById(id);
       if(!exists) throw new ResourceNotFoundException("Hotel not found with id" +id);
 
       hotelRepository.deleteById(id);//TODO: delete the future inventories for this hotel
 
-        return true;
+
 
     }
 }
