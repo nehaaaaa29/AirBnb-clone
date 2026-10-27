@@ -22,8 +22,9 @@ public class HotelController {
     return new ResponseEntity<>(hotel, HttpStatus.CREATED);
 }
 
-@GetMapping
-
-
-
+@GetMapping("/{hotelId}")
+    public ResponseEntity<HotelDto>getHotelById(@PathVariable Long hotelId){
+    HotelDto  hotelDto =hotelService.getHotelById(hotelId);
+    return ResponseEntity.ok(hotelDto);
+}
 }
