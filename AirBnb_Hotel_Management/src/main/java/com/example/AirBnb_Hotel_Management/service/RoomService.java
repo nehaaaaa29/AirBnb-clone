@@ -8,4 +8,7 @@ public interface RoomService {
     RoomDto createNewRoom(RoomDto roomDto);
     List<RoomDto> getAllRoomsInHotel(Long hotelId);
 
+    RoomDto getRoomById(Long roomId);
+    void deleteById(Long roomId);
+
 }
