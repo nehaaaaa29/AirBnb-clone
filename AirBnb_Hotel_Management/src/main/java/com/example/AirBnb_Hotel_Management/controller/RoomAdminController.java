@@ -25,6 +25,16 @@ public class RoomAdminController {
     public ResponseEntity<List<RoomDto>>getAllRoomsInHotel(@PathVariable Long hotelId){
         return  ResponseEntity.ok(roomService.getAllRoomsInHotel(hotelId));
     }
+    @GetMapping("/{roomId}")
+    public ResponseEntity<RoomDto>getRoomsById(@PathVariable Long roomId){
+        return  ResponseEntity.ok(roomService. getRoomById(roomId));
+    }
+    @DeleteMapping("{/roomId}")
+    public ResponseEntity<RoomDto>deleteRoomById(@PathVariable Long hotelId,@PathVariable Long roomId){
+        roomService.deleteById(roomId);
+        return ResponseEntity.noContent().build();
+    }
+
 
 
 
