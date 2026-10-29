@@ -3,8 +3,11 @@ package com.example.AirBnb_Hotel_Management.controller;
 import com.example.AirBnb_Hotel_Management.dto.RoomDto;
 import com.example.AirBnb_Hotel_Management.service.RoomService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/admin/hotels/{hotelId}/rooms")
@@ -15,7 +18,14 @@ public class RoomAdminController {
     @PostMapping
     public ResponseEntity<RoomDto> createNewRoom(@PathVariable Long hotelId, @RequestBody RoomDto roomDto){
 
-        roomService.createNewRoom()
+       RoomDto room= roomService.createNewRoom(hotelId,roomDto);
+       return new ResponseEntity<>(room, HttpStatus.CREATED);
     }
+    @GetMapping
+    public ResponseEntity<List<RoomDto>>getAllRoomsInHotel(@PathVariable Long hotelId){
+        return  ResponseEntity.ok(roomService.getAllRoomsInHotel(hotelId));
+    }
+
+
 
 }
