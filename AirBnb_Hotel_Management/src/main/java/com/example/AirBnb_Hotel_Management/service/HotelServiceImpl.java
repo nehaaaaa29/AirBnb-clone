@@ -2,6 +2,7 @@ package com.example.AirBnb_Hotel_Management.service;
 
 import com.example.AirBnb_Hotel_Management.dto.HotelDto;
 import com.example.AirBnb_Hotel_Management.entity.Hotel;
+import com.example.AirBnb_Hotel_Management.entity.Room;
 import com.example.AirBnb_Hotel_Management.exception.ResourceNotFoundException;
 import com.example.AirBnb_Hotel_Management.repository.HotelRepository;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +17,7 @@ public class HotelServiceImpl implements HotelService{
 
  private final HotelRepository hotelRepository;
 private  final ModelMapper modelMapper;
+private final InventoryService inventoryService;
     @Override
     public HotelDto createNewHotel(HotelDto hotelDto) {
         log.info("creating a new hotel with name: {}",hotelDto.getName());
@@ -71,6 +73,9 @@ private  final ModelMapper modelMapper;
 
         hotel.setActive(true);
         //TODO:Create inventory for all rooms for this hotel
-
+        //assuming only do it once
+       for(Room room: hotel.getRooms()){
+           inventoryService.initializeRoomForAYear(room);
+       }
     }
 }

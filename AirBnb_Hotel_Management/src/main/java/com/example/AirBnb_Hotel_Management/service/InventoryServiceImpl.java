@@ -37,4 +37,9 @@ public class InventoryServiceImpl implements InventoryService{
         }
 
     }
+
+    @Override
+    public void deleteFutureInventories(Room room) {
+
+    }
 }
