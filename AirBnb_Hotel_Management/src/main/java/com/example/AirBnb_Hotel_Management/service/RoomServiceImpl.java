@@ -68,12 +68,12 @@ public class RoomServiceImpl implements RoomService {
     @Override
     public void deleteById(Long roomId) {
         log.info("Deleting the room with ID: {}",roomId);
-        boolean exists = roomRepository.existsById(roomId);
-        if(!exists){
-            throw new ResourceNotFoundException("Room not found with Id: "+roomId);
+        Room room = roomRepository
+                .findById(roomId)
+                .orElseThrow(()->new ResourceNotFoundException("Room not found with id" +roomId));
 
-        }
         roomRepository.deleteById(roomId);
+        inventoryService.deleteFutureInventories(room);
 
         //TODO: delete all future inventory for this room
 

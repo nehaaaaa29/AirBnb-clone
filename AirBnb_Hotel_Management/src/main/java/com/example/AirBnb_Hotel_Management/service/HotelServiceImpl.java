@@ -55,11 +55,15 @@ private final InventoryService inventoryService;
 
     @Override
     public void deleteHotelById(Long id) {
-      boolean exists =hotelRepository.existsById(id);
-      if(!exists) throw new ResourceNotFoundException("Hotel not found with id" +id);
+        Hotel hotel= hotelRepository
+                .findById(id)
+                .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +id));
 
-      hotelRepository.deleteById(id);//TODO: delete the future inventories for this hotel
 
+        hotelRepository.deleteById(id);
+        for(Room room: hotel.getRooms()){
+            inventoryService.deleteFutureInventories(room);
+        }
 
 
     }
