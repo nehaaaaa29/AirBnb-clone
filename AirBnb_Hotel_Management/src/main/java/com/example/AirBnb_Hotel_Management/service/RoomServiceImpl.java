@@ -53,11 +53,25 @@ public class RoomServiceImpl implements RoomService {
 
     @Override
     public RoomDto getRoomById(Long roomId) {
-        return null;
+        log.info("Getting the room with ID: {}",roomId);
+        Room room = roomRepository
+                .findById(roomId)
+                .orElseThrow(()->new ResourceNotFoundException("Room not found with id" +roomId));
+
+        return modelMapper.map(room,RoomDto.class);
     }
 
     @Override
     public void deleteById(Long roomId) {
+        log.info("Deleting the room with ID: {}",roomId);
+        boolean exists = roomRepository.existsById(roomId);
+        if(!exists){
+            throw new ResourceNotFoundException("Room not found with Id: "+roomId);
+
+        }
+        roomRepository.deleteById(roomId);
+
+        //TODO: delete all future inventory for this room
 
     }
 }
