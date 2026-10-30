@@ -22,6 +22,7 @@ public class RoomServiceImpl implements RoomService {
     private final RoomRepository roomRepository;
     private final ModelMapper modelMapper;
     private final HotelRepository hotelRepository;
+    private final InventoryService inventoryService;
 
     @Override
     public RoomDto createNewRoom(Long hotelId, RoomDto roomDto) {
@@ -32,6 +33,9 @@ public class RoomServiceImpl implements RoomService {
         Room room =modelMapper.map(roomDto,Room.class);
         room.setHotel(hotel);
         room=roomRepository.save(room);
+        if(hotel.getActive()){
+            inventoryService.initializeRoomForAYear(room);
+        }
 
 //  TODO: create inventory as soon as room is created and if hotel is active
         return modelMapper.map(room , RoomDto.class);
