@@ -5,6 +5,7 @@ import com.example.AirBnb_Hotel_Management.entity.Hotel;
 import com.example.AirBnb_Hotel_Management.entity.Room;
 import com.example.AirBnb_Hotel_Management.exception.ResourceNotFoundException;
 import com.example.AirBnb_Hotel_Management.repository.HotelRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
@@ -54,6 +55,7 @@ private final InventoryService inventoryService;
     }
 
     @Override
+    @Transactional
     public void deleteHotelById(Long id) {
         Hotel hotel= hotelRepository
                 .findById(id)
