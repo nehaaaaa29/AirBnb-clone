@@ -5,6 +5,7 @@ import com.example.AirBnb_Hotel_Management.entity.Hotel;
 import com.example.AirBnb_Hotel_Management.entity.Room;
 import com.example.AirBnb_Hotel_Management.exception.ResourceNotFoundException;
 import com.example.AirBnb_Hotel_Management.repository.HotelRepository;
+import com.example.AirBnb_Hotel_Management.repository.RoomRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,6 +20,8 @@ public class HotelServiceImpl implements HotelService{
  private final HotelRepository hotelRepository;
 private  final ModelMapper modelMapper;
 private final InventoryService inventoryService;
+private final RoomRepository roomRepository;
+
     @Override
     public HotelDto createNewHotel(HotelDto hotelDto) {
         log.info("creating a new hotel with name: {}",hotelDto.getName());
@@ -64,7 +67,8 @@ private final InventoryService inventoryService;
 
         hotelRepository.deleteById(id);
         for(Room room: hotel.getRooms()){
-            inventoryService.deleteFutureInventories(room);
+            inventoryService.deleteAllInventories(room);
+            roomRepository.deleteById(room.getId());
         }
 
 
