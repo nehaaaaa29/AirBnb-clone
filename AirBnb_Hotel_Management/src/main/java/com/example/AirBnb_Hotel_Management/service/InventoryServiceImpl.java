@@ -1,10 +1,13 @@
 package com.example.AirBnb_Hotel_Management.service;
 
+import com.example.AirBnb_Hotel_Management.dto.HotelDto;
+import com.example.AirBnb_Hotel_Management.dto.HotelSearchRequest;
 import com.example.AirBnb_Hotel_Management.entity.Inventory;
 import com.example.AirBnb_Hotel_Management.entity.Room;
 import com.example.AirBnb_Hotel_Management.repository.InventoryRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -44,5 +47,10 @@ public class InventoryServiceImpl implements InventoryService{
 
         inventoryRepository.deleteByRoom( room);
 
+    }
+
+    @Override
+    public Page<HotelDto> searchHotels(HotelSearchRequest hotelSearchRequest) {
+        return null;
     }
 }
