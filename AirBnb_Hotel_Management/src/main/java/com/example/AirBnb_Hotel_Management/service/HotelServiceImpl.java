@@ -65,12 +65,12 @@ private final RoomRepository roomRepository;
                 .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +id));
 
 
-        hotelRepository.deleteById(id);
+
         for(Room room: hotel.getRooms()){
             inventoryService.deleteAllInventories(room);
             roomRepository.deleteById(room.getId());
         }
-
+        hotelRepository.deleteById(id);
 
     }
 
