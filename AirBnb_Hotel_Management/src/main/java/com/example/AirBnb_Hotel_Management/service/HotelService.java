@@ -1,7 +1,9 @@
 package com.example.AirBnb_Hotel_Management.service;
 
 import com.example.AirBnb_Hotel_Management.dto.HotelDto;
+import com.example.AirBnb_Hotel_Management.dto.HotelInfoDto;
 import com.example.AirBnb_Hotel_Management.entity.Hotel;
+import org.jspecify.annotations.Nullable;
 
 public interface HotelService {
 
@@ -14,4 +16,7 @@ public interface HotelService {
     void  deleteHotelById(Long id);
 
     void activeHotel(Long hotelId);
+
+
+     HotelInfoDto getHotelInfoById(Long hotelId);
 }

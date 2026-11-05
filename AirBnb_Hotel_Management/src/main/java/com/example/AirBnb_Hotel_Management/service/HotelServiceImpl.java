@@ -1,6 +1,8 @@
 package com.example.AirBnb_Hotel_Management.service;
 
 import com.example.AirBnb_Hotel_Management.dto.HotelDto;
+import com.example.AirBnb_Hotel_Management.dto.HotelInfoDto;
+import com.example.AirBnb_Hotel_Management.dto.RoomDto;
 import com.example.AirBnb_Hotel_Management.entity.Hotel;
 import com.example.AirBnb_Hotel_Management.entity.Room;
 import com.example.AirBnb_Hotel_Management.exception.ResourceNotFoundException;
@@ -11,6 +13,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @Slf4j
@@ -87,5 +91,18 @@ private final RoomRepository roomRepository;
        for(Room room: hotel.getRooms()){
            inventoryService.initializeRoomForAYear(room);
        }
+    }
+
+    @Override
+    public HotelInfoDto getHotelInfoById(Long hotelId) {
+         Hotel hotel =hotelRepository
+                 .findById(hotelId)
+                 .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id:" +hotelId));
+        List<RoomDto> rooms =hotel.getRooms()
+                .stream()
+                .map((element)->modelMapper.map(element,RoomDto.class))
+                .toList();
+
+        return new HotelInfoDto(modelMapper.map(hotel,HotelDto.class),rooms);
     }
 }
