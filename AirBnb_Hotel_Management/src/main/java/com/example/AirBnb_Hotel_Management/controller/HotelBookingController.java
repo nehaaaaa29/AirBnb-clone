@@ -1,13 +1,18 @@
 package com.example.AirBnb_Hotel_Management.controller;
 
-import lombok.AllArgsConstructor;
+
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@AllArgsConstructor
-@RequestMapping
+@RequiredArgsConstructor
+@RequestMapping("/booking")
 public class HotelBookingController {
+
+
+
+
 
 
 }
