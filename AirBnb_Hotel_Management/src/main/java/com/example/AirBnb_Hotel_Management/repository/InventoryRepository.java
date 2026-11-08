@@ -4,6 +4,7 @@ import com.example.AirBnb_Hotel_Management.entity.Hotel;
 import com.example.AirBnb_Hotel_Management.entity.Inventory;
 import com.example.AirBnb_Hotel_Management.entity.Room;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -21,7 +22,8 @@ public interface InventoryRepository extends JpaRepository<Inventory,Long> {
                        AND i.date BETWEEN :startDate AND :endDate
                        AND i.closed = false
                        AND(i.totalCount - i.bookedCount) >= :roomsCount
-                    GROUP
+                    GROUP BY i.hotel,i.room
+                    HAVING COUNT(i.date)= :dateCount
                     """)
     Page<Hotel>findHotelsWithAvailableInventory(
 
@@ -29,7 +31,8 @@ public interface InventoryRepository extends JpaRepository<Inventory,Long> {
            @Param("startDate")LocalDate startDate,
            @Param("endDate")LocalDate endDate,
            @Param("roomsCount")Integer roomsCount,
-           @Param("dateCount")Integer dateCount
+           @Param("dateCount")Long dateCount,
+           Pageable pageable
        );
 
 }
