@@ -25,7 +25,6 @@ import java.time.temporal.ChronoUnit;
 public class InventoryServiceImpl implements InventoryService{
     private final ModelMapper modelMapper;
     private final InventoryRepository inventoryRepository;
-    private final HotelSearchRequest hotelSearchRequest;
 
 
 

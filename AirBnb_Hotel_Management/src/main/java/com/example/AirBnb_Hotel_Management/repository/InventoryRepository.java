@@ -10,10 +10,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.List;
-
+@Repository
 public interface InventoryRepository extends JpaRepository<Inventory,Long> {
 
     void deleteByRoom( Room room);
@@ -24,7 +25,7 @@ public interface InventoryRepository extends JpaRepository<Inventory,Long> {
                     WHERE i.city = :city
                        AND i.date BETWEEN :startDate AND :endDate
                        AND i.closed = false
-                       AND(i.totalCount - i.bookedCount) >= :roomsCount
+                       AND(i.totalCount - i.bookedCount - i.reservedCount) >= :roomsCount
                     GROUP BY i.hotel,i.room
                     HAVING COUNT(i.date)= :dateCount
                     """)
