@@ -2,6 +2,7 @@ package com.example.AirBnb_Hotel_Management.controller;
 
 import com.example.AirBnb_Hotel_Management.dto.HotelDto;
 import com.example.AirBnb_Hotel_Management.dto.HotelInfoDto;
+import com.example.AirBnb_Hotel_Management.dto.HotelPriceDto;
 import com.example.AirBnb_Hotel_Management.dto.HotelSearchRequest;
 import com.example.AirBnb_Hotel_Management.service.HotelService;
 import com.example.AirBnb_Hotel_Management.service.InventoryService;
@@ -21,9 +22,9 @@ public class HotelBrowseController {
     private final HotelService hotelService;
 
     @GetMapping("/search")
-    public ResponseEntity<Page<HotelDto>>searchHotels(@RequestBody HotelSearchRequest hotelSearchRequest){
+    public ResponseEntity<Page<HotelPriceDto>>searchHotels(@RequestBody HotelSearchRequest hotelSearchRequest){
 
-        Page<HotelDto> page=inventoryService.searchHotels(hotelSearchRequest);
+      var page=inventoryService.searchHotels(hotelSearchRequest);
         return ResponseEntity.ok(page);
 
     }
