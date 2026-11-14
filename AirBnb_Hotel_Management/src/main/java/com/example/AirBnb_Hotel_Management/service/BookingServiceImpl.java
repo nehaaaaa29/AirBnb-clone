@@ -6,6 +6,7 @@ import com.example.AirBnb_Hotel_Management.dto.GuestDto;
 import com.example.AirBnb_Hotel_Management.entity.*;
 import com.example.AirBnb_Hotel_Management.entity.enums.BookingStatus;
 import com.example.AirBnb_Hotel_Management.exception.ResourceNotFoundException;
+import com.example.AirBnb_Hotel_Management.exception.UnAuthorisedException;
 import com.example.AirBnb_Hotel_Management.repository.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -96,7 +97,7 @@ public class BookingServiceImpl implements BookingService {
          User user=getCurrentUser();
 
          if(user.equals(booking.getUser())){
-
+            throw new UnAuthorisedException("Booking does not belong to this user with id: "+user.getId());
          }
 
         if (hasBookingExpired(booking)) {

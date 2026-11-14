@@ -3,13 +3,16 @@ package com.example.AirBnb_Hotel_Management.service;
 import com.example.AirBnb_Hotel_Management.dto.RoomDto;
 import com.example.AirBnb_Hotel_Management.entity.Hotel;
 import com.example.AirBnb_Hotel_Management.entity.Room;
+import com.example.AirBnb_Hotel_Management.entity.User;
 import com.example.AirBnb_Hotel_Management.exception.ResourceNotFoundException;
+import com.example.AirBnb_Hotel_Management.exception.UnAuthorisedException;
 import com.example.AirBnb_Hotel_Management.repository.HotelRepository;
 import com.example.AirBnb_Hotel_Management.repository.RoomRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -31,6 +34,11 @@ public class RoomServiceImpl implements RoomService {
         Hotel hotel= hotelRepository
                 .findById(hotelId)
                 .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +hotelId));
+        User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
+        if(!user.equals(hotel.getOwner())) {
+            throw new UnAuthorisedException("This user does not own this hotel with id: "+hotelId);
+        }
         Room room =modelMapper.map(roomDto,Room.class);
         room.setHotel(hotel);
         room=roomRepository.save(room);
@@ -49,7 +57,11 @@ public class RoomServiceImpl implements RoomService {
         Hotel hotel= hotelRepository
                 .findById(hotelId)
                 .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +hotelId));
+        User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 
+        if(!user.equals(hotel.getOwner())) {
+            throw new UnAuthorisedException("This user does not own this hotel with id: "+hotelId);
+        }
         return hotel.getRooms()
                 .stream()
                 .map((element) ->modelMapper.map(element,RoomDto.class))
@@ -63,6 +75,7 @@ public class RoomServiceImpl implements RoomService {
                 .findById(roomId)
                 .orElseThrow(()->new ResourceNotFoundException("Room not found with id" +roomId));
 
+
         return modelMapper.map(room,RoomDto.class);
     }
 
@@ -74,6 +87,11 @@ public class RoomServiceImpl implements RoomService {
                 .findById(roomId)
                 .orElseThrow(()->new ResourceNotFoundException("Room not found with id" +roomId));
 
+        User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
+        if(!user.equals(room.getHotel().getOwner())) {
+            throw new UnAuthorisedException("This user does not own this room with id: "+roomId);
+        }
         inventoryService.deleteAllInventories(room);
         roomRepository.deleteById(roomId);
 

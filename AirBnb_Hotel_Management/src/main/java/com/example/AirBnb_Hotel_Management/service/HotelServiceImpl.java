@@ -5,13 +5,16 @@ import com.example.AirBnb_Hotel_Management.dto.HotelInfoDto;
 import com.example.AirBnb_Hotel_Management.dto.RoomDto;
 import com.example.AirBnb_Hotel_Management.entity.Hotel;
 import com.example.AirBnb_Hotel_Management.entity.Room;
+import com.example.AirBnb_Hotel_Management.entity.User;
 import com.example.AirBnb_Hotel_Management.exception.ResourceNotFoundException;
+import com.example.AirBnb_Hotel_Management.exception.UnAuthorisedException;
 import com.example.AirBnb_Hotel_Management.repository.HotelRepository;
 import com.example.AirBnb_Hotel_Management.repository.RoomRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -31,6 +34,10 @@ private final RoomRepository roomRepository;
         log.info("creating a new hotel with name: {}",hotelDto.getName());
        Hotel hotel= modelMapper.map(hotelDto,Hotel.class);
        hotel.setActive(false);
+
+       User user=(User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        hotel.setOwner(user);
+
        hotel =hotelRepository.save(hotel);
        log.info("Created a new hotel with ID: {}",hotelDto.getId());
         return modelMapper.map(hotel,HotelDto.class);
@@ -42,6 +49,12 @@ private final RoomRepository roomRepository;
        Hotel hotel= hotelRepository
                .findById(id)
                .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +id));
+        User user=(User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
+        if(!user.equals(hotel.getOwner())){
+            throw new UnAuthorisedException("This user does not own this hotel with id: " +id);
+        }
+
         return modelMapper.map(hotel,HotelDto.class);
 
     }
@@ -53,6 +66,12 @@ private final RoomRepository roomRepository;
         Hotel hotel= hotelRepository
                 .findById(id)
                 .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +id));
+        User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        if(!user.equals(hotel.getOwner())) {
+            throw new UnAuthorisedException("This user does not own this hotel with id: "+id);
+        }
+
+
         modelMapper.map(hotelDto,hotel);
         hotel.setId(id);
        hotel= hotelRepository.save(hotel);
@@ -67,6 +86,11 @@ private final RoomRepository roomRepository;
         Hotel hotel= hotelRepository
                 .findById(id)
                 .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +id));
+
+        User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        if(!user.equals(hotel.getOwner())) {
+            throw new UnAuthorisedException("This user does not own this hotel with id: "+id);
+        }
 
 
 
@@ -84,6 +108,13 @@ private final RoomRepository roomRepository;
         Hotel hotel= hotelRepository
                 .findById(hotelId)
                 .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +hotelId));
+
+        User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
+        if(!user.equals(hotel.getOwner())) {
+            throw new UnAuthorisedException("This user does not own this hotel with id: "+hotelId);
+        }
+
 
         hotel.setActive(true);
         //TODO:Create inventory for all rooms for this hotel
