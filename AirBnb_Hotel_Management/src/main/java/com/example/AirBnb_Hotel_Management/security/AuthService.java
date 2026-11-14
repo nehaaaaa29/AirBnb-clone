@@ -1,6 +1,8 @@
 package com.example.AirBnb_Hotel_Management.security;
+import com.example.AirBnb_Hotel_Management.dto.UserDto;
 import com.example.AirBnb_Hotel_Management.entity.User;
 import com.example.AirBnb_Hotel_Management.exception.ResourceNotFoundException;
+import com.example.AirBnb_Hotel_Management.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.security.authentication.AuthenticationManager;
