@@ -3,6 +3,7 @@ package com.example.AirBnb_Hotel_Management.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.apache.logging.log4j.util.Lazy;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -42,7 +43,7 @@ public class Hotel {
     @Column(nullable = false)
     private Boolean active;
 
-    @ManyToOne(optional =false)
+    @ManyToOne(optional =false,fetch = FetchType.LAZY)
     private User owner;
 
     @OneToMany(mappedBy = "hotel")
