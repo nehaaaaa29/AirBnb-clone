@@ -3,7 +3,7 @@ package com.example.AirBnb_Hotel_Management.entity.enums;
 public enum BookingStatus {
     RESERVED,
     GUESTS_ADDED,
-    PAYMENT_PENDING,
+    PAYMENTS_PENDING,
     CONFIRMED,
     CANCELLED,
     EXPIRED

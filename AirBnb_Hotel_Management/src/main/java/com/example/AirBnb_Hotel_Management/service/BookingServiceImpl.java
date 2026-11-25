@@ -8,22 +8,22 @@ import com.example.AirBnb_Hotel_Management.entity.enums.BookingStatus;
 import com.example.AirBnb_Hotel_Management.exception.ResourceNotFoundException;
 import com.example.AirBnb_Hotel_Management.exception.UnAuthorisedException;
 import com.example.AirBnb_Hotel_Management.repository.*;
+import com.example.AirBnb_Hotel_Management.strategy.PricingService;
 import com.stripe.exception.StripeException;
+import com.stripe.model.Event;
 import com.stripe.model.Refund;
 import com.stripe.model.billingportal.Session;
 import com.stripe.param.RefundCreateParams;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
+import lombok.*;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import org.springframework.beans.factory.annotation.Value;
 import java.math.BigDecimal;
 import java.nio.file.AccessDeniedException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
@@ -39,6 +39,12 @@ public class BookingServiceImpl implements BookingService {
     private final HotelRepository hotelRepository;
     private final RoomRepository roomRepository;
     private final InventoryRepository inventoryRepository;
+
+    private final CheckoutService checkoutService;
+    private final PricingService pricingService;
+
+    @Value("${frontend.url}")
+    private String frontendUrl;
 
     @Override
     @Transactional
