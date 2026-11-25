@@ -5,6 +5,7 @@ import com.example.AirBnb_Hotel_Management.dto.BookingDto;
 import com.example.AirBnb_Hotel_Management.dto.BookingRequest;
 import com.example.AirBnb_Hotel_Management.dto.GuestDto;
 import com.example.AirBnb_Hotel_Management.service.BookingService;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
