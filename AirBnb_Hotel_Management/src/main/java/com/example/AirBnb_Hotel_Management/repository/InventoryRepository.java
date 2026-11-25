@@ -1,5 +1,6 @@
 package com.example.AirBnb_Hotel_Management.repository;
 
+import com.example.AirBnb_Hotel_Management.dto.RoomPriceDto;
 import com.example.AirBnb_Hotel_Management.entity.Hotel;
 import com.example.AirBnb_Hotel_Management.entity.Inventory;
 import com.example.AirBnb_Hotel_Management.entity.Room;
@@ -13,6 +14,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 @Repository
@@ -141,7 +143,7 @@ public interface InventoryRepository extends JpaRepository<Inventory,Long> {
                          @Param("startDate") LocalDate startDate,
                          @Param("endDate") LocalDate endDate,
                          @Param("closed") boolean closed,
-                         @Param("surgeFactor")BigDecimal surgeFactor);
+                         @Param("surgeFactor") BigDecimal surgeFactor);
 
     @Query("""
        SELECT new com.codingshuttle.projects.airBnbApp.dto.RoomPriceDto(

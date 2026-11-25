@@ -5,6 +5,8 @@ import com.example.AirBnb_Hotel_Management.dto.HotelInfoDto;
 import com.example.AirBnb_Hotel_Management.entity.Hotel;
 import org.jspecify.annotations.Nullable;
 
+import java.util.List;
+
 public interface HotelService {
 
     HotelDto createNewHotel(HotelDto hotelDto);
@@ -18,5 +20,6 @@ public interface HotelService {
     void activeHotel(Long hotelId);
 
 
-     HotelInfoDto getHotelInfoById(Long hotelId);
+     HotelInfoDto getHotelInfoById(Long hotelId , HotelInfoRequestDto hotelInfoRequestDto);
+    List<HotelDto> getAllHotels();
 }

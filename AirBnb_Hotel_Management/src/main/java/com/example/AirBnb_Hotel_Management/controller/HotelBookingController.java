@@ -1,9 +1,7 @@
 package com.example.AirBnb_Hotel_Management.controller;
 
 
-import com.example.AirBnb_Hotel_Management.dto.BookingDto;
-import com.example.AirBnb_Hotel_Management.dto.BookingRequest;
-import com.example.AirBnb_Hotel_Management.dto.GuestDto;
+import com.example.AirBnb_Hotel_Management.dto.*;
 import com.example.AirBnb_Hotel_Management.service.BookingService;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
@@ -33,9 +31,9 @@ public class HotelBookingController {
 
     @PostMapping("/{bookingId}/payments")
     @Operation(summary = "Initiate payments flow for the booking", tags = {"Booking Flow"})
-    public ResponseEntity<BookingPaymentInitResponseDto> initiatePayment(@PathVariable Long bookingId) {
+    public ResponseEntity<BookingPaymentResponseDto> initiatePayment(@PathVariable Long bookingId) {
         String sessionUrl = bookingService.initiatePayments(bookingId);
-        return ResponseEntity.ok(new BookingPaymentInitResponseDto(sessionUrl));
+        return ResponseEntity.ok(new BookingPaymentResponseDto(sessionUrl));
     }
 
     @PostMapping("/{bookingId}/cancel")

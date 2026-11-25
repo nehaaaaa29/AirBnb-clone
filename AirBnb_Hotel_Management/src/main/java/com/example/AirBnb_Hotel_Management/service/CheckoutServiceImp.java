@@ -17,9 +17,9 @@ import java.math.BigDecimal;
 @Service
 @RequiredArgsConstructor
 @Slf4j
-public class CheckoutServiceImp {
+public class CheckoutServiceImp implements CheckoutService {
 
-
+    private final BookingRepository bookingRepository;
     @Override
     public String getCheckoutSession(Booking booking, String successUrl, String failureUrl) {
         log.info("Creating session for booking with ID: {}", booking.getId());
