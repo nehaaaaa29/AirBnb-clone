@@ -1,9 +1,6 @@
 package com.example.AirBnb_Hotel_Management.controller;
 
-import com.example.AirBnb_Hotel_Management.dto.HotelDto;
-import com.example.AirBnb_Hotel_Management.dto.HotelInfoDto;
-import com.example.AirBnb_Hotel_Management.dto.HotelPriceDto;
-import com.example.AirBnb_Hotel_Management.dto.HotelSearchRequest;
+import com.example.AirBnb_Hotel_Management.dto.*;
 import com.example.AirBnb_Hotel_Management.service.HotelService;
 import com.example.AirBnb_Hotel_Management.service.InventoryService;
 import lombok.RequiredArgsConstructor;
@@ -30,8 +27,8 @@ public class HotelBrowseController {
     }
 
    @GetMapping("/{hotelId}/info")
-    public ResponseEntity<HotelInfoDto> getHotelInfo(@PathVariable Long hotelId) {
-        return ResponseEntity.ok(hotelService.getHotelInfoById(hotelId));
+    public ResponseEntity<HotelInfoDto> getHotelInfo(@PathVariable Long hotelId , @RequestBody HotelInfoRequestDto hotelInfoRequestDto) {
+        return ResponseEntity.ok(hotelService.getHotelInfoById(hotelId , hotelInfoRequestDto));
    }
 
 

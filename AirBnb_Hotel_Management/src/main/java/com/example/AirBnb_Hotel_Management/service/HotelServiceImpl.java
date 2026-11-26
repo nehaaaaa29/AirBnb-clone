@@ -1,14 +1,13 @@
 package com.example.AirBnb_Hotel_Management.service;
 
-import com.example.AirBnb_Hotel_Management.dto.HotelDto;
-import com.example.AirBnb_Hotel_Management.dto.HotelInfoDto;
-import com.example.AirBnb_Hotel_Management.dto.RoomDto;
+import com.example.AirBnb_Hotel_Management.dto.*;
 import com.example.AirBnb_Hotel_Management.entity.Hotel;
 import com.example.AirBnb_Hotel_Management.entity.Room;
 import com.example.AirBnb_Hotel_Management.entity.User;
 import com.example.AirBnb_Hotel_Management.exception.ResourceNotFoundException;
 import com.example.AirBnb_Hotel_Management.exception.UnAuthorisedException;
 import com.example.AirBnb_Hotel_Management.repository.HotelRepository;
+import com.example.AirBnb_Hotel_Management.repository.InventoryRepository;
 import com.example.AirBnb_Hotel_Management.repository.RoomRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +16,11 @@ import org.modelmapper.ModelMapper;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.stream.Collectors;
+
+import static com.example.AirBnb_Hotel_Management.util.AppUtils.getCurrentUser;
 
 @Service
 @Slf4j
@@ -28,7 +31,7 @@ public class HotelServiceImpl implements HotelService{
 private  final ModelMapper modelMapper;
 private final InventoryService inventoryService;
 private final RoomRepository roomRepository;
-
+    private final InventoryRepository inventoryRepository;
     @Override
     public HotelDto createNewHotel(HotelDto hotelDto) {
         log.info("creating a new hotel with name: {}",hotelDto.getName());
@@ -123,17 +126,42 @@ private final RoomRepository roomRepository;
            inventoryService.initializeRoomForAYear(room);
        }
     }
+    @Override
+    public HotelInfoDto getHotelInfoById(Long hotelId, HotelInfoRequestDto hotelInfoRequestDto) {
+        Hotel hotel = hotelRepository
+                .findById(hotelId)
+                .orElseThrow(() -> new ResourceNotFoundException("Hotel not found with ID: "+hotelId));
+
+        long daysCount = ChronoUnit.DAYS.between(hotelInfoRequestDto.getStartDate(), hotelInfoRequestDto.getEndDate())+1;
+
+        List<RoomPriceDto> roomPriceDtoList = inventoryRepository.findRoomAveragePrice(hotelId,
+                hotelInfoRequestDto.getStartDate(), hotelInfoRequestDto.getEndDate(),
+                hotelInfoRequestDto.getRoomsCount(), daysCount);
+
+        List<RoomPriceResponseDto> rooms = roomPriceDtoList.stream()
+                .map(roomPriceDto -> {
+                    RoomPriceResponseDto roomPriceResponseDto = modelMapper.map(roomPriceDto.getRoom(),
+                            RoomPriceResponseDto.class);
+                    roomPriceResponseDto.setPrice(roomPriceDto.getPrice());
+                    return roomPriceResponseDto;
+                })
+                .collect(Collectors.toList());
+
+        return new HotelInfoDto(modelMapper.map(hotel, HotelDto.class), rooms);
+    }
 
     @Override
-    public HotelInfoDto getHotelInfoById(Long hotelId) {
-         Hotel hotel =hotelRepository
-                 .findById(hotelId)
-                 .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id:" +hotelId));
-        List<RoomDto> rooms =hotel.getRooms()
-                .stream()
-                .map((element)->modelMapper.map(element,RoomDto.class))
-                .toList();
+    public List<HotelDto> getAllHotels() {
+        User user = getCurrentUser();
+        log.info("Getting all hotels for the admin user with ID: {}", user.getId());
+        List<Hotel> hotels = hotelRepository.findByOwner(user);
 
-        return new HotelInfoDto(modelMapper.map(hotel,HotelDto.class),rooms);
+        return hotels
+                .stream()
+                .map((element) -> modelMapper.map(element, HotelDto.class))
+                .collect(Collectors.toList());
     }
+
+
+
 }
