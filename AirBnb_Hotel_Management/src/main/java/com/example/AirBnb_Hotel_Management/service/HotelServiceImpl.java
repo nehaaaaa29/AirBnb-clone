@@ -54,8 +54,10 @@ private final RoomRepository roomRepository;
                .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +id));
         User user=(User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 
-        if(!user.equals(hotel.getOwner())){
-            throw new UnAuthorisedException("This user does not own this hotel with id: " +id);
+        if (!user.getId().equals(hotel.getOwner().getId())) {
+            throw new UnAuthorisedException(
+                    "This user does not own this hotel with id: " + id
+            );
         }
 
         return modelMapper.map(hotel,HotelDto.class);
@@ -70,8 +72,10 @@ private final RoomRepository roomRepository;
                 .findById(id)
                 .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +id));
         User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        if(!user.equals(hotel.getOwner())) {
-            throw new UnAuthorisedException("This user does not own this hotel with id: "+id);
+        if (!user.getId().equals(hotel.getOwner().getId())) {
+            throw new UnAuthorisedException(
+                    "This user does not own this hotel with id: " + id
+            );
         }
 
 
@@ -91,8 +95,10 @@ private final RoomRepository roomRepository;
                 .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +id));
 
         User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        if(!user.equals(hotel.getOwner())) {
-            throw new UnAuthorisedException("This user does not own this hotel with id: "+id);
+        if (!user.getId().equals(hotel.getOwner().getId())) {
+            throw new UnAuthorisedException(
+                    "This user does not own this hotel with id: " + id
+            );
         }
 
 
@@ -113,9 +119,10 @@ private final RoomRepository roomRepository;
                 .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +hotelId));
 
         User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-
-        if(!user.equals(hotel.getOwner())) {
-            throw new UnAuthorisedException("This user does not own this hotel with id: "+hotelId);
+        if (!user.getId().equals(hotel.getOwner().getId())) {
+            throw new UnAuthorisedException(
+                    "This user does not own this hotel with id: " + hotelId
+            );
         }
 
 
