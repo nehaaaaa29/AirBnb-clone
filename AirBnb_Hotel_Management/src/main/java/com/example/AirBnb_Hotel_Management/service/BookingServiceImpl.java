@@ -30,6 +30,7 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
@@ -95,7 +96,7 @@ public class BookingServiceImpl implements BookingService {
                 .checkOutDate(bookingRequest.getCheckOutDate())
                 .user(getCurrentUser())
                 .roomsCount(bookingRequest.getRoomsCount())
-                .amount(BigDecimal.TEN)
+                .amount(new BigDecimal("500"))
                 .build();
 
         booking = bookingRepository.save(booking);
@@ -112,7 +113,7 @@ public class BookingServiceImpl implements BookingService {
                 new ResourceNotFoundException("Booking not found with id: "+bookingId));
          User user=getCurrentUser();
 
-         if(user.equals(booking.getUser())){
+        if (!Objects.equals(user.getId(), booking.getUser().getId())) {
             throw new UnAuthorisedException("Booking does not belong to this user with id: "+user.getId());
          }
 
@@ -147,7 +148,7 @@ public class BookingServiceImpl implements BookingService {
                 () -> new ResourceNotFoundException("Booking not found with id: "+bookingId)
         );
         User user = getCurrentUser();
-        if (!user.equals(booking.getUser())) {
+        if (!Objects.equals(user.getId(), booking.getUser().getId())) {
             throw new UnAuthorisedException("Booking does not belong to this user with id: "+user.getId());
         }
         if (hasBookingExpired(booking)) {

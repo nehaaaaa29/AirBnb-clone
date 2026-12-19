@@ -35,10 +35,12 @@ public class RoomServiceImpl implements RoomService {
                 .findById(hotelId)
                 .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +hotelId));
         User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-
-        if(!user.equals(hotel.getOwner())) {
-            throw new UnAuthorisedException("This user does not own this hotel with id: "+hotelId);
+        if (!user.getId().equals(hotel.getOwner().getId())) {
+            throw new UnAuthorisedException(
+                    "This user does not own this hotel with id: " + hotelId
+            );
         }
+
         Room room =modelMapper.map(roomDto,Room.class);
         room.setHotel(hotel);
         room=roomRepository.save(room);
@@ -59,8 +61,10 @@ public class RoomServiceImpl implements RoomService {
                 .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +hotelId));
         User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 
-        if(!user.equals(hotel.getOwner())) {
-            throw new UnAuthorisedException("This user does not own this hotel with id: "+hotelId);
+        if (!user.getId().equals(hotel.getOwner().getId())) {
+            throw new UnAuthorisedException(
+                    "This user does not own this hotel with id: " + hotelId
+            );
         }
         return hotel.getRooms()
                 .stream()

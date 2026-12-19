@@ -56,7 +56,7 @@ private final RoomRepository roomRepository;
 
         if (!user.getId().equals(hotel.getOwner().getId())) {
             throw new UnAuthorisedException(
-                    "This user does not own this hotel with id: " + id
+                    "This user does not own this hotel with id: " + hotel
             );
         }
 
@@ -74,14 +74,22 @@ private final RoomRepository roomRepository;
         User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         if (!user.getId().equals(hotel.getOwner().getId())) {
             throw new UnAuthorisedException(
-                    "This user does not own this hotel with id: " + id
+                    "This user does not own this hotel with id: " + hotel
             );
         }
 
 
-        modelMapper.map(hotelDto,hotel);
+        Boolean currentActive = hotel.getActive();
+
+        modelMapper.map(hotelDto, hotel);
+
+        if (hotelDto.getActive() == null) {
+            hotel.setActive(currentActive);
+        }
+
         hotel.setId(id);
-       hotel= hotelRepository.save(hotel);
+
+        hotel = hotelRepository.save(hotel);
        return modelMapper.map(hotel,HotelDto.class);
 
 
