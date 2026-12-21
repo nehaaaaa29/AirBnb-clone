@@ -75,12 +75,9 @@ public class BookingServiceImpl implements BookingService {
         }
 
         // Reserve the room/ update the booked count of inventories
+inventoryRepository.initBooking(room.getId(),bookingRequest.getCheckInDate(),
+        bookingRequest.getCheckOutDate(),bookingRequest.getRoomsCount());
 
-        for(Inventory inventory: inventoryList) {
-            inventory.setReservedCount(inventory.getReservedCount() + bookingRequest.getRoomsCount());
-        }
-
-        inventoryRepository.saveAll(inventoryList);
 
         // Create the Booking
 
