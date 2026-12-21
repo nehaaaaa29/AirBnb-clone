@@ -83,7 +83,8 @@ inventoryRepository.initBooking(room.getId(),bookingRequest.getCheckInDate(),
 
 
 
-        // TODO: calculate dynamic amount
+       BigDecimal priceForOneRoom =pricingService.calculateTotalPrice(inventoryList);
+       BigDecimal totalPrice=priceForOneRoom.multiply(BigDecimal.valueOf(bookingRequest.getRoomsCount()));
 
         Booking booking = Booking.builder()
                 .bookingStatus(BookingStatus.RESERVED)
