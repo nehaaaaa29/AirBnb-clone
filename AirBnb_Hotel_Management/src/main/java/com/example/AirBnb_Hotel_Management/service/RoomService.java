@@ -10,5 +10,5 @@ public interface RoomService {
 
     RoomDto getRoomById(Long roomId);
     void deleteById(Long roomId);
-
+    RoomDto updateRoomById(Long hotelId, Long roomId, RoomDto roomDto);
 }

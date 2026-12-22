@@ -2,6 +2,7 @@ package com.example.AirBnb_Hotel_Management.controller;
 
 import com.example.AirBnb_Hotel_Management.dto.RoomDto;
 import com.example.AirBnb_Hotel_Management.service.RoomService;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -35,7 +36,12 @@ public class RoomAdminController {
         return ResponseEntity.noContent().build();
     }
 
-
+    @PutMapping("/{roomId}")
+    @Operation(summary = "Update a room", tags = {"Admin Inventory"})
+    public ResponseEntity<RoomDto> updateRoomById(@PathVariable Long hotelId, @PathVariable Long roomId,
+                                                  @RequestBody RoomDto roomDto) {
+        return ResponseEntity.ok(roomService.updateRoomById(hotelId, roomId, roomDto));
+    }
 
 
 }
