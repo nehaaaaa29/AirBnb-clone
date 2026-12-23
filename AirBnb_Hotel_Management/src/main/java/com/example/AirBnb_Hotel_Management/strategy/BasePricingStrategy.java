@@ -11,3 +11,4 @@ public class BasePricingStrategy implements PricingStrategy{
         return inventory.getRoom().getBasePrice();
     }
 }
+//

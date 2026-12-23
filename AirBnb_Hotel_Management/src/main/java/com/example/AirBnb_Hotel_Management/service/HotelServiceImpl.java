@@ -32,6 +32,7 @@ private  final ModelMapper modelMapper;
 private final InventoryService inventoryService;
 private final RoomRepository roomRepository;
     private final InventoryRepository inventoryRepository;
+    private final PricingUpdateService pricingUpdateService;
     @Override
     public HotelDto createNewHotel(HotelDto hotelDto) {
         log.info("creating a new hotel with name: {}",hotelDto.getName());
@@ -119,28 +120,44 @@ private final RoomRepository roomRepository;
 
     }
 
-    @Override
-    public void activeHotel(Long hotelId) {
-        log.info("Activating the hotel with ID: {}",hotelId);
-        Hotel hotel= hotelRepository
-                .findById(hotelId)
-                .orElseThrow(()->new ResourceNotFoundException("Hotel not found with id" +hotelId));
 
-        User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+    @Override
+    @Transactional
+    public void activeHotel(Long hotelId) {
+
+        log.info("Activating hotel with ID: {}", hotelId);
+
+        Hotel hotel = hotelRepository.findById(hotelId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Hotel not found with id: " + hotelId));
+
+        User user = (User) SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getPrincipal();
+
         if (!user.getId().equals(hotel.getOwner().getId())) {
             throw new UnAuthorisedException(
-                    "This user does not own this hotel with id: " + hotelId
-            );
+                    "This user does not own this hotel with id: " + hotelId);
         }
 
-
+        // Activate hotel
         hotel.setActive(true);
-        //TODO:Create inventory for all rooms for this hotel
-        //assuming only do it once
-       for(Room room: hotel.getRooms()){
-           inventoryService.initializeRoomForAYear(room);
-       }
+        hotelRepository.save(hotel);
+
+        // Generate inventory only if it does not already exist
+        for (Room room : hotel.getRooms()) {
+            inventoryService.initializeRoomForAYear(room);
+        }
+
+        // Generate HotelMinPrice records immediately
+        pricingUpdateService.updateHotelPrices(hotel);
+
+        log.info("Hotel activated and prices generated successfully for hotel ID: {}",
+                hotelId);
     }
+
     @Override
     public HotelInfoDto getHotelInfoById(Long hotelId, HotelInfoRequestDto hotelInfoRequestDto) {
         Hotel hotel = hotelRepository

@@ -34,19 +34,30 @@ public class AuthService {
         }
 
         User newUser = modelMapper.map(signUpRequestDto, User.class);
-        newUser.setRoles(Set.of(Role.GUEST , Role.HOTEL_MANAGER));
+        newUser.setRoles(Set.of(Role.GUEST));
         newUser.setPassword(passwordEncoder.encode(signUpRequestDto.getPassword()));
         newUser = userRepository.save(newUser);
 
         return modelMapper.map(newUser, UserDto.class);
     }
-
     public String[] login(LoginDto loginDto) {
-        Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
-                loginDto.getEmail(), loginDto.getPassword()
-        ));
+
+        Authentication authentication =
+                authenticationManager.authenticate(
+                        new UsernamePasswordAuthenticationToken(
+                                loginDto.getEmail(),
+                                loginDto.getPassword()
+                        )
+                );
 
         User user = (User) authentication.getPrincipal();
+
+        if (loginDto.getLoginAs() == null ||
+                !user.getRoles().contains(loginDto.getLoginAs())) {
+            throw new org.springframework.security.access.AccessDeniedException(
+                    "You are not authorized to access this portal."
+            );
+        }
 
         String[] arr = new String[2];
         arr[0] = jwtService.generateAccessToken(user);

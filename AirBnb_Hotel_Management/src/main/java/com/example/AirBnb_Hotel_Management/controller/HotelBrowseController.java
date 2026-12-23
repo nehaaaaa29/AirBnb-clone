@@ -19,7 +19,7 @@ public class HotelBrowseController {
     private final HotelService hotelService;
 
     @GetMapping("/search")
-    public ResponseEntity<Page<HotelPriceDto>>searchHotels(@RequestBody HotelSearchRequest hotelSearchRequest){
+    public ResponseEntity<Page<HotelPriceDto>>searchHotels(@ModelAttribute HotelSearchRequest hotelSearchRequest){
 
       var page=inventoryService.searchHotels(hotelSearchRequest);
         return ResponseEntity.ok(page);
@@ -27,7 +27,7 @@ public class HotelBrowseController {
     }
 
    @GetMapping("/{hotelId}/info")
-    public ResponseEntity<HotelInfoDto> getHotelInfo(@PathVariable Long hotelId , @RequestBody HotelInfoRequestDto hotelInfoRequestDto) {
+    public ResponseEntity<HotelInfoDto> getHotelInfo(@PathVariable Long hotelId , @ModelAttribute HotelInfoRequestDto hotelInfoRequestDto) {
         return ResponseEntity.ok(hotelService.getHotelInfoById(hotelId , hotelInfoRequestDto));
    }
 
